@@ -11,7 +11,7 @@ cd D:\pycharm\repo-checkup
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 # AI 建议模块（可选）：设置环境变量 AI_API_KEY（通义千问 key，缺失时自动降级为提示卡）
-.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
+.venv\Scripts\python.exe main.py
 ```
 
 **前端**（前置：Node 18+；PowerShell 请用 npm.cmd，避免 npm.ps1 执行策略拦截）：
