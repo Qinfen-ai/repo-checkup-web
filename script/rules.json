@@ -1,0 +1,64 @@
+{
+  "secretRules": [
+    {
+      "id": "SECRET_OPENAI",
+      "pattern": "sk-[A-Za-z0-9_]{20,}",
+      "severity": "critical",
+      "description": "OpenAI 类密钥前缀 sk-（题目点名特征；长度阈值 ≥20 滤文档示例短串）",
+      "fix": "立即轮换密钥，改用环境变量注入"
+    },
+    {
+      "id": "SECRET_TENCENT",
+      "pattern": "AKID[A-Za-z0-9]{13,}",
+      "severity": "critical",
+      "description": "腾讯云 SecretId 前缀 AKID（题目点名特征）",
+      "fix": "立即轮换密钥，改用环境变量注入"
+    },
+    {
+      "id": "SECRET_PRIVATE_KEY",
+      "pattern": "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+      "severity": "critical",
+      "description": "私钥块起始行（题目点名特征）",
+      "fix": "私钥移出仓库并轮换，改用密管或环境变量"
+    },
+    {
+      "id": "SECRET_BEARER",
+      "pattern": "Bearer\\s+[A-Za-z0-9_\\-.]{20,}",
+      "severity": "critical",
+      "description": "Bearer 后接长 token（题目点名特征；长度阈值滤短示例）",
+      "fix": "立即轮换 token，改用环境变量注入"
+    },
+    {
+      "id": "SECRET_ASSIGN",
+      "pattern": "(?i)(api_?key|secret|token|password)\\s*[=:]\\s*[\"']?[A-Za-z0-9_\\-.]{16,}",
+      "severity": "critical",
+      "description": "敏感变量赋值（api_key=/secret=/token=/password= 后接 ≥16 位随机串）",
+      "fix": "改用环境变量或配置中心，勿硬编码"
+    }
+  ],
+  "pathRules": [
+    {
+      "id": "PATH_WIN_DISK",
+      "pattern": "[A-Za-z]:[\\\\/][^\\s\"':|<>]{2,}",
+      "severity": "warn",
+      "description": "Windows 盘符绝对路径（C:\\ 与 C:/ 双写法；任意盘符 D:/、E:\\ 均覆盖，需求 R4'绝对路径等'）",
+      "fix": "改相对路径或环境变量拼接"
+    },
+    {
+      "id": "PATH_MAC_HOME",
+      "pattern": "/(?:Users|home)/[a-z_][\\w.\\-]*",
+      "severity": "warn",
+      "description": "macOS/Linux 用户目录绝对路径（/Users/、/home/）",
+      "fix": "改相对路径或环境变量拼接"
+    }
+  ],
+  "ignoreDirs": [
+    "test", "tests", "__tests__", "docs", "doc", "examples", "example",
+    "mock", "mocks", "fixtures", "node_modules", ".git", ".repos", "venv"
+  ],
+  "ignoreExts": [
+    ".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".svg",
+    ".pdf", ".zip", ".tar", ".gz", ".jar", ".woff", ".woff2", ".ttf",
+    ".exe", ".dll", ".so", ".bin", ".pyc", ".lock"
+  ]
+}

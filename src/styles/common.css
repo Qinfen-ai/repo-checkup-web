@@ -1,0 +1,502 @@
+/* ===== 全局样式统一管理：页面布局 / 卡片 / 按钮 / 输入框 / 进度条 / 报告面板 =====
+   分层约定：所有样式类集中本文件；组件 SFC 不写 <style>（样式与逻辑都不进组件，
+   组件只剩 template + script，做到"数据 Pinia / 逻辑 Hooks / 样式 css"三解耦） */
+
+/* 页面布局与页头（App.vue 用） */
+.page {
+  max-width: 720px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+.hero h1 {
+  color: #0f766e;
+  margin-bottom: 4px;
+}
+.hero p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* 白卡片容器 */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(15, 118, 110, 0.08);
+}
+.card h2 {
+  font-size: 16px;
+  color: #134e4a;
+  margin: 0 0 12px;
+}
+
+/* 主按钮（青绿实底）与幽灵按钮（重置用） */
+button {
+  background: #0f766e;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+button.ghost {
+  background: #fff;
+  color: #0f766e;
+  border: 1px solid #0f766e;
+}
+
+/* URL 输入框 */
+.url-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 12px;
+  width: 68%;
+}
+
+/* 模式切换按钮（ScanFormCard：github / local 双模式） */
+.mode-row {
+  margin-bottom: 12px;
+}
+button.mode {
+  background: #fff;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 13px;
+  margin-right: 4px;
+}
+button.mode.active {
+  background: #0f766e;
+  color: #fff;
+  border-color: #0f766e;
+}
+
+/* 各类文案 */
+.result {
+  margin-top: 12px;
+  color: #334155;
+  font-size: 14px;
+}
+.tip {
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 12.5px;
+}
+.err {
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+/* 进度条（TaskProgressCard 用）：灰底 + 青绿填充 */
+.bar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: #0f766e;
+  border-radius: 999px;
+  transition: width 0.4s;
+}
+
+/* 报告面板（ScanReportCard 用）：浅青底 */
+.report {
+  background: #f0fdfa;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #115e59;
+}
+
+/* ===== 报告卡专用（ScanReportCard）：总分/定性/四维/风险表 ===== */
+
+/* 总分大数字 + 定性结论徽章 */
+.score-line {
+  margin: 8px 0 4px;
+}
+.total {
+  font-size: 34px;
+  font-weight: 700;
+  color: #0f766e;
+}
+.total-max {
+  color: #94a3b8;
+  font-size: 14px;
+  margin: 0 10px 0 2px;
+}
+.verdict {
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.verdict.ok {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+.verdict.mid {
+  background: #fef3c7;
+  color: #b45309;
+}
+.verdict.bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.summary {
+  color: #0f766e;
+  font-weight: 600;
+  margin: 4px 0 10px;
+}
+
+/* R2 完整度面板行 */
+.completeness {
+  color: #475569;
+  font-size: 13px;
+  border-top: 1px dashed #99f6e4;
+  padding-top: 8px;
+}
+
+/* ===== 加2/加4：报告操作行（导出 Markdown + 检查上游更新） ===== */
+.report-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+.report-actions .ghost {
+  margin-left: 0; /* ghost 按钮默认带左 margin，操作行内用 gap 排版 */
+}
+.ghost-link {
+  /* 导出直链做成与 ghost 按钮同观感的 a 标签（浏览器原生下载，无 JS 逻辑） */
+  background: #fff;
+  color: #0f766e;
+  border: 1px solid #0f766e;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.update-result {
+  font-size: 13px;
+  color: #475569;
+  margin: 6px 0 0;
+}
+.update-result.stale {
+  /* 有新提交 = 报告已过期，走琥珀警示（琥珀色仅用于警示的界面约定） */
+  color: #b45309;
+  font-weight: 600;
+}
+
+/* R6 四维分项行（ReportCharts 雷达图替换，原样式保留给降级场景） */
+.dim-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+.dim-name {
+  width: 84px;
+  font-size: 13px;
+  color: #134e4a;
+  text-align: right;
+  flex-shrink: 0;
+}
+.dim-row .bar {
+  flex: 1;
+}
+.dim-score {
+  width: 52px;
+  font-size: 13px;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+/* ===== R7 报告可视化（ReportCharts 用）：仪表盘 + 雷达图并排 ===== */
+.charts {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0 6px;
+  flex-wrap: wrap;
+}
+.chart {
+  background: #fff;
+  border: 1px solid #edf2f0;
+  border-radius: 12px;
+}
+.chart-gauge {
+  flex: 1.1;
+  min-width: 240px;
+  height: 210px;
+}
+.chart-radar {
+  flex: 1;
+  min-width: 230px;
+  height: 210px;
+}
+
+/* R2-R5 风险清单表
+   2026-11-27 布局修复（用户复看 44 条实测）：命中列出现超长不可断串（URL/路径）
+   → auto 布局把表格撑破卡片容器（"建议"列溢出竖排、命中列挤压）。
+   修法：fixed 布局锁死总宽 100% + 各列定宽 + 单元格长串允许逐字符断行，
+   内容再长也"待在应有的容器里"，代价是长串折行显示（可读性优先于不换行）。 */
+.risk-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+/* 列宽分配：级别窄（胶囊）→ 规则/位置中 → 命中/建议均分剩余 */
+.risk-table th:nth-child(1) { width: 52px; }
+.risk-table th:nth-child(2) { width: 118px; }
+.risk-table th:nth-child(3) { width: 148px; }
+.risk-table th {
+  background: #0f766e;
+  color: #fff;
+  padding: 8px 10px;
+  text-align: left;
+}
+/* 单元格长串（URL/盘符路径/连续中文）允许任意位置断行，防止撑宽 */
+.risk-table td {
+  border-bottom: 1px solid #edf2f0;
+  padding: 7px 10px;
+  color: #334155;
+  vertical-align: top;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+.risk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.risk-table th {
+  background: #0f766e;
+  color: #fff;
+  padding: 8px 10px;
+  text-align: left;
+}
+.risk-table td {
+  border-bottom: 1px solid #edf2f0;
+  padding: 7px 10px;
+  color: #334155;
+  vertical-align: top;
+}
+.tag {
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag.critical {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.tag.warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+.tag.info {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.mono {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12.5px;
+}
+.masked {
+  color: #0f766e;
+}
+.fix {
+  color: #64748b;
+  font-size: 12.5px;
+}
+.no-risk {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* ===== 任务进度卡（TaskProgressCard）：状态色/计时/错误码表（需求①②④） ===== */
+.st-done {
+  color: #0f766e;
+}
+.st-failed {
+  color: #b91c1c;
+}
+.st-run {
+  color: #334155;
+}
+.elapsed {
+  color: #475569;
+  font-size: 13px;
+  margin: 2px 0 0;
+}
+.code-badge {
+  background: #b91c1c;
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 10px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+.err-group {
+  color: #b45309;
+  font-size: 13px;
+}
+.code-details {
+  margin-top: 8px;
+}
+.code-details summary {
+  color: #0f766e;
+  font-size: 13px;
+  cursor: pointer;
+}
+.code-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-top: 6px;
+}
+.code-table th {
+  background: #f0fdfa;
+  color: #0f766e;
+  padding: 5px 8px;
+  text-align: left;
+}
+.code-table td {
+  border-bottom: 1px solid #edf2f0;
+  padding: 5px 8px;
+  color: #475569;
+}
+.code-table tr.hit td {
+  background: #fef2f2;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* ===== 加3：历史面板（HistoryPanelCard）+ 复看提示条 ===== */
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.history-head h2 {
+  margin: 0;
+}
+.fold {
+  color: #0f766e;
+  font-size: 13px;
+}
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.history-table th {
+  background: #0f766e;
+  color: #fff;
+  padding: 7px 10px;
+  text-align: left;
+}
+.history-table td {
+  border-bottom: 1px solid #edf2f0;
+  padding: 6px 10px;
+  color: #334155;
+}
+.history-table .ghost {
+  padding: 3px 12px;
+  font-size: 12.5px;
+}
+.score-ok {
+  color: #0f766e;
+}
+.score-mid {
+  color: #b45309;
+}
+.score-bad {
+  color: #b91c1c;
+}
+.viewing-bar {
+  background: #fef3c7;
+  border: 1px dashed #fcd34d;
+  border-radius: 10px;
+  color: #92400e;
+  font-size: 13px;
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.viewing-bar .ghost {
+  margin-left: auto;
+}
+
+/* ===== R11 AI 建议卡片（ScanReportCard 尾部）=====
+   正常态紫色调（与青绿规则检测区分，呼应全局紫色 AI 语义）；降级态灰底 */
+.ai-card {
+  margin-top: 16px;
+  border: 1px solid #ddd6fe;
+  background: #faf5ff;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.ai-card.degraded {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+}
+.ai-title {
+  font-size: 14.5px;
+  color: #6d28d9;
+  margin: 0 0 8px;
+}
+.ai-card.degraded .ai-title {
+  color: #64748b;
+}
+.ai-model {
+  font-size: 11.5px;
+  color: #a78bfa;
+  background: #ede9fe;
+  border-radius: 999px;
+  padding: 1px 10px;
+  margin-left: 8px;
+}
+.ai-card.degraded .ai-model {
+  display: none;
+}
+.ai-summary {
+  font-size: 13.5px;
+  color: #4c1d95;
+  margin: 4px 0 8px;
+}
+.ai-reason {
+  font-size: 13px;
+  color: #64748b;
+  margin: 4px 0;
+}
+.ai-list {
+  margin: 4px 0 2px 18px;
+  padding: 0;
+}
+.ai-list li {
+  font-size: 13.5px;
+  color: #334155;
+  margin: 4px 0;
+}
+

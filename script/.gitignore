@@ -1,0 +1,18 @@
+# 虚拟环境与缓存
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 克隆仓库落盘目录（R14：克隆内容视为不可信数据，绝不入库）
+.repos/
+
+# 报告落盘目录（加3：报告含脱敏命中串，同样不入库）
+.reports/
+
+# 敏感配置（R14：AI key 等走环境变量，绝不提交）
+.env
+
+# IDE
+.idea/
+sample-risk-repo/
